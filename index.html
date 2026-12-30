@@ -3327,12 +3327,17 @@
           revTitle = settings.scoring === 'fastest' ? 'تعادل في السرعة! كلاكما كسب النقاط' : 'إجابتان صحيحتان! كلاكما كسب نقاطاً';
           revCls += ' win-both';
         } else if (w.length === 1) {
-          revTitle = `النقاط لـ ${N[w[0]]} (\u2066+${S.gains[w[0]]}\u2069)`;
           revCls += w[0] === 0 ? ' win-p1' : ' win-p2';
         }
 
         const box = el('div', '', { className: revCls });
-        box.append(el('strong', revTitle, { style: { fontFamily: 'var(--font-display)', fontSize: '0.96rem' } }));
+        const headStrong = el('strong', '', { style: { fontFamily: 'var(--font-display)', fontSize: '0.96rem', display: 'inline-flex', alignItems: 'center', gap: '0.3rem', flexWrap: 'wrap' } });
+        if (w.length === 1) {
+          headStrong.append(el('span', `النقاط لـ ${N[w[0]]}`), el('span', `(+${S.gains[w[0]]})`, { dir: 'ltr' }));
+        } else {
+          headStrong.textContent = revTitle;
+        }
+        box.append(headStrong);
 
         const times = el('div', '', { className: 'reveal-times' });
         [0, 1].forEach(p => {
